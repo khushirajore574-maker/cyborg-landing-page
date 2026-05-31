@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER_CORE // Next-Gen Augmentations</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts Fix: Orbitron & Rajdhani properly linked -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        cyberNeon: '#00ffcc',
+                        cyberPink: '#ff0055',
+                        cyberDark: '#0a0a12',
+                        cyberGray: '#121225',
+                    },
+                    boxShadow: {
+                        neonGlow: '0 0 15px rgba(0, 255, 204, 0.4)',
+                        pinkGlow: '0 0 15px rgba(255, 0, 85, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .scanlines {
+            background: linear-gradient(
+                rgba(18, 18, 37, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 0, 0, 0.06),
+                rgba(0, 255, 0, 0.02),
+                rgba(0, 0, 255, 0.06)
+            );
+            background-size: 100% 4px, 3px 100%;
+        }
+        .cyber-border {
+            border: 1px solid #00ffcc;
+            position: relative;
+        }
+        .cyber-border::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 10px; height: 10px;
+            border-top: 2px solid #ff0055; border-left: 2px solid #ff0055;
+        }
+    </style>
+</head>
+<body class="bg-cyberDark text-gray-200 font-rajdhani overflow-x-hidden scanlines min-h-screen selection:bg-cyberNeon selection:text-black">
+
+    <!-- Header / HUD Navigation -->
+    <header class="border-b border-cyberNeon/20 bg-cyberDark/80 backdrop-blur-md sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-cyberNeon font-orbitron text-2xl font-black tracking-widest animate-pulse">CYBER_CORE</span>
+                <span class="text-[10px] bg-cyberPink px-1 py-0.5 rounded text-white font-mono tracking-tighter">v4.2.6</span>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm uppercase tracking-widest font-semibold">
+                <a href="#hero" class="text-cyberNeon hover:text-white transition duration-300">[ HOME ]</a>
+                <a href="#specs" class="hover:text-cyberNeon transition duration-300">[ SYSTEM_SPECS ]</a>
+                <a href="#modules" class="hover:text-cyberNeon transition duration-300">[ AUGMENTS ]</a>
+                <a href="#terminal" class="hover:text-cyberNeon transition duration-300">[ INTERFACE ]</a>
+            </nav>
+            <button class="cyber-border bg-transparent text-cyberNeon px-4 py-2 text-sm tracking-widest font-bold uppercase hover:bg-cyberNeon hover:text-black transition-all duration-300 shadow-neonGlow">
+                INITIALIZE_LINK //
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-[90vh] flex items-center justify-center px-6 overflow-hidden">
+        <div class="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#00ffcc_1px,transparent_1px)] [background-size:16px_16px]"></div>
+        
+        <div class="max-w-5xl text-center z-10 space-y-6">
+            <div class="inline-block border border-cyberPink/50 px-3 py-1 bg-cyberPink/10 text-cyberPink text-xs tracking-widest uppercase font-mono mb-2 rounded-sm">
+                // CRITICAL_SYSTEM_UPGRADE_AVAILABLE //
+            </div>
+            <h1 class="text-4xl md:text-7xl font-black font-orbitron text-white tracking-tight uppercase leading-none">
+                TRANSFORM YOUR <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyberNeon to-cyberPink">BIOLOGY</span>
+            </h1>
+            <p class="text-base md:text-xl text-gray-400 max-w-2xl mx-auto font-light tracking-wide">
+                Seamless neural synchronization. Sub-dermal carbon armor. Upgrade your fragile human vessel with Tier-4 military grade cybernetic augmentation.
+            </p>
+            <div class="pt-6 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#modules" class="w-full sm:w-auto px-8 py-4 bg-cyberNeon text-black font-orbitron font-black uppercase tracking-wider hover:bg-white shadow-neonGlow transition-all duration-300 rounded-sm">
+                    BROWSE_AUGMENTS
+                </a>
+                <a href="#terminal" class="w-full sm:w-auto px-8 py-4 border border-cyberPink/50 text-cyberPink font-orbitron font-bold uppercase tracking-wider hover:bg-cyberPink/10 transition-all duration-300 rounded-sm">
+                    CONNECT_NEURAL_LINK
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Specs Section (HUD Elements) -->
+    <section id="specs" class="py-20 bg-cyberGray/50 border-y border-cyberNeon/10 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
+            <div class="p-6 border border-cyberNeon/20 bg-cyberDark/50 rounded-sm">
+                <div class="text-xs text-cyberNeon/60 tracking-wider font-mono">// NEURAL_LATENCY</div>
+                <div class="text-3xl font-orbitron font-bold text-white mt-1">0.02 <span class="text-sm text-cyberNeon">MS</span></div>
+            </div>
+            <div class="p-6 border border-cyberNeon/20 bg-cyberDark/50 rounded-sm">
+                <div class="text-xs text-cyberNeon/60 tracking-wider font-mono">// ARMOR_RATING</div>
+                <div class="text-3xl font-orbitron font-bold text-white mt-1">99.8 <span class="text-sm text-cyberPink">%</span></div>
+            </div>
+            <div class="p-6 border border-cyberNeon/20 bg-cyberDark/50 rounded-sm">
+                <div class="text-xs text-cyberNeon/60 tracking-wider font-mono">// SYNAPSE_BANDWIDTH</div>
+                <div class="text-3xl font-orbitron font-bold text-white mt-1">500 <span class="text-sm text-cyberNeon">TB/S</span></div>
+            </div>
+            <div class="p-6 border border-cyberNeon/20 bg-cyberDark/50 rounded-sm">
+                <div class="text-xs text-cyberNeon/60 tracking-wider font-mono">// ACTIVE_HOSTS</div>
+                <div class="text-3xl font-orbitron font-bold text-white mt-1">14,209</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Augmentation Modules Section -->
+    <section id="modules" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center md:text-left mb-16">
+            <h2 class="text-3xl md:text-5xl font-black font-orbitron tracking-wide text-white">// HARDWARE_CATALOG</h2>
+            <p class="text-gray-400 mt-2">Select your synthetic biological optimization modules.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="cyber-border p-8 bg-cyberGray/30 group hover:bg-cyberGray/60 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-mono text-cyberPink">[ MK_09 OPTHALMIC ]</span>
+                    <h3 class="text-2xl font-orbitron font-bold text-white mt-2 group-hover:text-cyberNeon transition-colors">Ocular HUD MK-IX</h3>
+                    <p class="text-gray-400 text-sm mt-4 leading-relaxed">
+                        Full spectrum thermal, x-ray, and digital network targeting overlay straight to your visual cortex.
+                    </p>
+                </div>
+                <button class="mt-8 text-left text-xs font-mono tracking-widest text-cyberNeon group-hover:underline">
+                    INSTALL_SPEC_SHEET >
+                </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="cyber-border p-8 bg-cyberGray/30 group hover:bg-cyberGray/60 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-mono text-cyberNeon">[ TIER_4 CHASSIS ]</span>
+                    <h3 class="text-2xl font-orbitron font-bold text-white mt-2 group-hover:text-cyberNeon transition-colors">Carbon Sub-Dermal</h3>
+                    <p class="text-gray-400 text-sm mt-4 leading-relaxed">
+                        Ballistic protection woven directly into cellular structures without reducing flexibility or fluid dynamics.
+                    </p>
+                </div>
+                <button class="mt-8 text-left text-xs font-mono tracking-widest text-cyberNeon group-hover:underline">
+                    INSTALL_SPEC_SHEET >
+                </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="cyber-border p-8 bg-cyberGray/30 group hover:bg-cyberGray/60 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-mono text-cyberPink">[ CORE_SYNAPSE ]</span>
+                    <h3 class="text-2xl font-orbitron font-bold text-white mt-2 group-hover:text-cyberNeon transition-colors">Quantum Neural Processor</h3>
+                    <p class="text-gray-400 text-sm mt-4 leading-relaxed">
